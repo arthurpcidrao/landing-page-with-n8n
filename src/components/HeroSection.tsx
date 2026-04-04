@@ -24,7 +24,7 @@ const HeroSection = () => {
         className="max-w-4xl font-display text-5xl font-black leading-tight tracking-tight text-foreground md:text-7xl"
       >
         O Som Que Você
-        <span className="block text-primary"> Merece Ouvir.</span>
+        <span className="block bg-clip-text text-transparent" style={{ backgroundImage: "var(--gradient-primary)" }}> Merece Ouvir.</span>
       </motion.h1>
 
       <motion.p
