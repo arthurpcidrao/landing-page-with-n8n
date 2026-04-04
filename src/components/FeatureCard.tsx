@@ -22,7 +22,7 @@ const FeatureCard = ({ icon: Icon, title, description, index }: FeatureCardProps
       </div>
       <h3 className="mb-3 font-display text-xl font-bold text-foreground">{title}</h3>
       <p className="text-sm leading-relaxed text-muted-foreground">{description}</p>
-      <div className="absolute bottom-0 left-0 h-[2px] w-0 bg-primary transition-all duration-500 group-hover:w-full" />
+      <div className="absolute bottom-0 left-0 h-[2px] w-0 transition-all duration-500 group-hover:w-full" style={{ backgroundImage: "var(--gradient-primary)" }} />
     </motion.div>
   );
 };

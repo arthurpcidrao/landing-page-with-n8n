@@ -42,7 +42,7 @@ const HeroSection = () => {
         transition={{ duration: 0.6, delay: 0.5 }}
         className="mt-10 flex gap-4"
       >
-        <Button size="lg" className="rounded-full px-8 font-semibold">
+        <Button size="lg" className="rounded-full px-8 font-semibold text-white" style={{ backgroundImage: "var(--gradient-primary)" }}>
           Comprar Agora
         </Button>
         <Button size="lg" variant="outline" className="rounded-full px-8 font-semibold border-muted-foreground/30 text-foreground hover:bg-secondary">
