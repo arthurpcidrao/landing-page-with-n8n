@@ -6,7 +6,7 @@ const HeroSection = () => {
   return (
     <section className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden px-6 text-center">
       {/* Background glow */}
-      <div className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-[600px] w-[600px] rounded-full bg-primary/5 blur-[120px]" />
+      <div className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-[600px] w-[600px] rounded-full blur-[120px] opacity-10" style={{ backgroundImage: "var(--gradient-primary)" }} />
 
       <motion.span
         initial={{ opacity: 0, y: 20 }}
@@ -24,7 +24,7 @@ const HeroSection = () => {
         className="max-w-4xl font-display text-5xl font-black leading-tight tracking-tight text-foreground md:text-7xl"
       >
         O Som Que Você
-        <span className="block text-primary"> Merece Ouvir.</span>
+        <span className="block bg-clip-text text-transparent" style={{ backgroundImage: "var(--gradient-primary)" }}> Merece Ouvir.</span>
       </motion.h1>
 
       <motion.p
@@ -42,7 +42,7 @@ const HeroSection = () => {
         transition={{ duration: 0.6, delay: 0.5 }}
         className="mt-10 flex gap-4"
       >
-        <Button size="lg" className="rounded-full px-8 font-semibold">
+        <Button size="lg" className="rounded-full px-8 font-semibold text-white" style={{ backgroundImage: "var(--gradient-primary)" }}>
           Comprar Agora
         </Button>
         <Button size="lg" variant="outline" className="rounded-full px-8 font-semibold border-muted-foreground/30 text-foreground hover:bg-secondary">

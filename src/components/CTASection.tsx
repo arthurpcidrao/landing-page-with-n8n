@@ -19,7 +19,7 @@ const CTASection = () => {
           Frete grátis para todo o Brasil. Garantia de 2 anos. Devolução em até 30 dias.
         </p>
         <div className="mt-8 flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
-          <Button size="lg" className="rounded-full px-10 font-semibold">
+          <Button size="lg" className="rounded-full px-10 font-semibold text-white" style={{ backgroundImage: "var(--gradient-primary)" }}>
             R$ 899,00 — Comprar
           </Button>
           <span className="text-sm text-muted-foreground">ou 12x de R$ 74,92</span>
