@@ -1,18 +1,25 @@
 import HeroSection from "@/components/HeroSection";
-import ProductBanner from "@/components/ProductBanner";
-import FeaturesSection from "@/components/FeaturesSection";
-import CTASection from "@/components/CTASection";
+import BenefitsSection from "@/components/BenefitsSection";
+import ProductsSection from "@/components/ProductsSection";
+import PersonalizationSection from "@/components/PersonalizationSection";
+import ComplementSection from "@/components/ComplementSection";
+import LifestyleSection from "@/components/LifestyleSection";
+import FinalCTA from "@/components/FinalCTA";
+import Footer from "@/components/Footer";
+import ChatWidget from "@/components/ChatWidget";
 
 const Index = () => {
   return (
     <main className="min-h-screen bg-background">
       <HeroSection />
-      <ProductBanner />
-      <FeaturesSection />
-      <CTASection />
-      <footer className="border-t border-border px-6 py-8 text-center text-sm text-muted-foreground">
-        © 2026 SoundPro. Todos os direitos reservados.
-      </footer>
+      <BenefitsSection />
+      <ProductsSection />
+      <PersonalizationSection />
+      <ComplementSection />
+      <LifestyleSection />
+      <FinalCTA />
+      <Footer />
+      <ChatWidget />
     </main>
   );
 };
