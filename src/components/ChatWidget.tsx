@@ -24,6 +24,15 @@ const ChatWidget = () => {
   const [loading, setLoading] = useState(false);
   const scrollRef = useRef<HTMLDivElement>(null);
 
+  // MUDANÇA 1: Adicionar sessionId persistente
+  const [sessionId] = useState(() => {
+    const stored = localStorage.getItem('chat_session_id');
+    if (stored) return stored;
+    const newId = crypto.randomUUID ? crypto.randomUUID() : Math.random().toString(36);
+    localStorage.setItem('chat_session_id', newId);
+    return newId;
+  });
+
   useEffect(() => {
     if (scrollRef.current) {
       scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
@@ -46,10 +55,14 @@ const ChatWidget = () => {
     setLoading(true);
 
     try {
-      const res = await fetch("/api/chat", {
+      const res = await fetch(import.meta.env.VITE_N8N_WEBHOOK, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ message: text }),
+        // MUDANÇA 2: Adicionar sessionId no body da requisição
+        body: JSON.stringify({ 
+          message: text,
+          sessionId: sessionId  // <-- LINHA ADICIONADA
+        }),
       });
 
       if (!res.ok) throw new Error("Erro na resposta");
@@ -60,7 +73,7 @@ const ChatWidget = () => {
         {
           id: (Date.now() + 1).toString(),
           role: "assistant",
-          content: data.reply || "Desculpe, não entendi. Pode reformular?",
+          content: data.output || "Desculpe, não entendi. Pode reformular?",
           timestamp: new Date(),
         },
       ]);
